@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<robot name="box_boxer" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find box_boxer_description)/robot/materials.xacro" />
+  <xacro:include filename="$(find box_boxer_description)/robot/properties.xacro" />
+  <xacro:include filename="$(find box_boxer_description)/robot/macros.xacro" />
+  <xacro:include filename="$(find box_boxer_description)/robot/box_boxer_body.xacro" />
+  <xacro:include filename="$(find box_boxer_description)/robot/box_boxer_gloves.xacro" />
+  <xacro:include filename="$(find box_boxer_description)/robot/box_boxer.gazebo" />
+
+  <xacro:box_boxer_body/>
+
+
+</robot>

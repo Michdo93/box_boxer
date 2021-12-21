@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro  name="box_boxer_body" params="">
+      
+      <link name="world">
+      </link>
+
+      <!-- Link to Pin the robot to the ground-->
+
+      <joint name="base_link_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 ${base_link_length}" />
+        <parent link="world" />
+        <child link="base_link" />
+      </joint>
+
+      <link name="base_link">
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <mass value="${base_link_mass}"/>
+          <origin rpy="0 0 0" xyz="0 0 0"/>
+          <xacro:cylinder_inertia mass="${base_link_mass}" r="${base_link_radius}" l="${base_link_length}"/>
+        </inertial>
+        <collision name="collision_base_link">
+          <geometry>
+            <cylinder radius="${base_link_radius}" length="${base_link_length}"/>
+          </geometry>
+        </collision>
+        <visual name="visual_base_link">
+          <geometry>
+            <cylinder radius="${base_link_radius}" length="${base_link_length}"/>
+          </geometry>
+          <material name="grey"/>
+        </visual>
+      </link>
+
+      <gazebo reference="base_link">
+        <material>Gazebo/Grey</material>
+      </gazebo>
+
+      <!-- HIP -->
+
+      <joint name="hip_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 ${base_link_length / 2.0 + hip_link_length / 2.0}" />
+        <parent link="base_link" />
+        <child link="hip_link" />
+      </joint>
+
+      <link name="hip_link">
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <mass value="${hip_link_mass}"/>
+          <origin rpy="0 0 0" xyz="0 0 0"/>
+          <xacro:cylinder_inertia mass="${hip_link_mass}" r="${hip_link_radius}" l="${hip_link_length}"/>
+        </inertial>
+        <collision name="collision_hip_link">
+          <geometry>
+            <cylinder radius="${hip_link_radius}" length="${hip_link_length}"/>
+          </geometry>
+        </collision>
+        <visual name="visual_hip_link">
+          <geometry>
+            <cylinder radius="${hip_link_radius}" length="${hip_link_length}"/>
+          </geometry>
+          <material name="black"/>
+        </visual>
+      </link>
+
+      <gazebo reference="hip_link">
+        <material>Gazebo/Black</material>
+      </gazebo>
+
+
+      <!-- CHEST -->
+
+      <joint name="chest_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 ${hip_link_length / 2.0 + chest_link_z / 2.0}" />
+        <parent link="hip_link" />
+        <child link="chest_link" />
+      </joint>
+
+      <link name="chest_link">
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <mass value="${chest_link_mass}"/>
+          <origin rpy="0 0 0" xyz="0 0 0"/>
+          <xacro:box_inertia mass="${chest_link_mass}" x="${chest_link_x}" y="${chest_link_y}" z="${chest_link_z}"/>
+        </inertial>
+        <collision name="collision_chest_link">
+          <geometry>
+          <box size="${chest_link_x} ${chest_link_y} ${chest_link_z}"/>
+          </geometry>
+        </collision>
+        <visual name="visual_chest_link">
+          <geometry>
+            <box size="${chest_link_x} ${chest_link_y} ${chest_link_z}"/>
+          </geometry>
+          <material name="black"/>
+        </visual>
+      </link>
+
+      <gazebo reference="chest_link">
+        <material>Gazebo/Black</material>
+      </gazebo>
+
+    </xacro:macro >
+   
+
+</robot>
