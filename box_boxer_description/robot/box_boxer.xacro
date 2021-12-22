@@ -5,10 +5,18 @@
   <xacro:include filename="$(find box_boxer_description)/robot/properties.xacro" />
   <xacro:include filename="$(find box_boxer_description)/robot/macros.xacro" />
   <xacro:include filename="$(find box_boxer_description)/robot/box_boxer_body.xacro" />
+  <xacro:include filename="$(find box_boxer_description)/robot/box_boxer_head.xacro" />
   <xacro:include filename="$(find box_boxer_description)/robot/box_boxer_gloves.xacro" />
   <xacro:include filename="$(find box_boxer_description)/robot/box_boxer.gazebo" />
 
   <xacro:box_boxer_body/>
+
+  <xacro:neck_loop items="${neck_indexes}"/>
+
+  <xacro:box_boxer_head last_neck_link="neck_5_link" face_id="1"/>
+
+  <xacro:gloves parent="shoulder_R_link" glove_side="R" colour_id="2" max_reach="1.0" max_force="10.0" max_vel="3.0"/>
+  <xacro:gloves parent="shoulder_L_link" glove_side="L" colour_id="2" max_reach="1.0" max_force="10.0" max_vel="3.0"/>
 
 
 </robot>
