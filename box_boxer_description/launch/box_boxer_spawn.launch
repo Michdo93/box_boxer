@@ -11,27 +11,29 @@
 
 	<arg name="boxer_name" default="little_mech"/>
 	
-	<!-- 
+
+	<group ns="$(arg boxer_name)">
+		<!-- 
 		Converts the xacro robot information to UDRF and use it as a robot_description parameter
-	-->
-	<param name="$(arg boxer_name)_robot_description" command="$(find xacro)/xacro --inorder $(arg model)" />
+		-->
+		<param name="robot_description" command="$(find xacro)/xacro --inorder $(arg model)" />
 
-	<node name="robot_state_publisher_box_bot" pkg="robot_state_publisher" type="robot_state_publisher"
-		respawn="false" output="screen">
-		<param name="publish_frequency" type="double" value="5.0" />
-		<remap from="robot_description" to="$(arg boxer_name)_robot_description" />
-		<remap from="joint_states" to="$(arg boxer_name)/joint_states" />
-	</node>
+		<node name="robot_state_publisher_box_boxer" pkg="robot_state_publisher" type="robot_state_publisher"
+			respawn="false" output="screen">
+			<param name="publish_frequency" type="double" value="5.0" />
+		</node>
 
-	<!-- 
-		push robot_description to factory and spawn robot in gazebo 
-	-->
-   <node name="urdf_spawner"
-		 pkg="gazebo_ros"
-		 type="spawn_model"
-		 respawn="false"
-		 output="screen"
-    	 args="-urdf -x $(arg x) -y $(arg y) -z $(arg z) -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -model $(arg boxer_name) -param $(arg boxer_name)_robot_description"/>
+		<node name="urdf_spawner"
+				pkg="gazebo_ros"
+				type="spawn_model"
+				respawn="false"
+				output="screen"
+				args="-urdf -x $(arg x) -y $(arg y) -z $(arg z) -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -model $(arg boxer_name) -param robot_description"/>
+
+
+    </group>
+
+
 
  		  
 </launch>

@@ -7,6 +7,7 @@
     <arg name="roll" default="0"/>
     <arg name="pitch" default="0"/>
     <arg name="yaw" default="0" />
+    <arg name="boxer_name" default="little_mech" />
 
 	<include file="$(find box_boxer_description)/launch/box_boxer_spawn.launch">
 		<arg name="x" value="$(arg x)" />
@@ -16,6 +17,13 @@
         <arg name="pitch" value="$(arg pitch)"/>
         <arg name="yaw" value="$(arg yaw)" />
 		<arg name="model" value="$(find box_boxer_description)/robot/box_boxer.xacro"/>
+        <arg name="boxer_name" value="$(arg boxer_name)"/>
 	</include>
+
+    <include file="$(find box_boxer_description)/launch/box_boxer_control.launch">
+        <arg name="boxer_name" value="$(arg boxer_name)"/>
+	</include>
+
+
 
 </launch>

@@ -64,6 +64,10 @@
 	<xacro:property name="glove_kp" value="10000.0"/>
 	<xacro:property name="glove_mu1" value="1000.0"/>
 	<xacro:property name="glove_mu2" value="10.0"/>
+	<xacro:property name="glove_max_reach" value="0.6"/>
+	<xacro:property name="glove_max_force" value="1000.0"/>
+	<xacro:property name="glove_max_vel" value="10.0"/>
+
 
 	<!-- Shoulder Properties -->
 	<xacro:property name="shoulder_link_mass" value="0.5"/>
