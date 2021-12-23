@@ -6,7 +6,7 @@
     <arg name="z" default="0"/>
     <arg name="roll" default="0"/>
     <arg name="pitch" default="0"/>
-    <arg name="yaw" default="1.57" />
+    <arg name="yaw" default="0" />
     <arg name="boxer_name" default="little_mech" />
     <arg name="boxer_id" default="1" />
     <arg name="shoulder_link_pitch_angle" default="0.0" />
