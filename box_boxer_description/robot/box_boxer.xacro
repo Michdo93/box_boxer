@@ -8,6 +8,7 @@
   <xacro:include filename="$(find box_boxer_description)/robot/box_boxer_head.xacro" />
   <xacro:include filename="$(find box_boxer_description)/robot/box_boxer_gloves.xacro" />
   <xacro:include filename="$(find box_boxer_description)/robot/box_boxer.gazebo" />
+  <xacro:include filename="$(find box_boxer_description)/robot/sensors.gazebo" />
 
   <xacro:box_boxer_body/>
 
@@ -19,5 +20,11 @@
   <xacro:gloves parent="shoulder_L_link" glove_side="L" colour_id="2" max_reach="${glove_max_reach}" max_force="${glove_max_force}" max_vel="${glove_max_vel}"/>
 
   <xacro:box_boxer_control boxer_name="little_mech"/>
+
+  <xacro:sensor_intel_d435 prefix="little_mech" parent="head_link">
+    <origin xyz="0 ${-1.0*head_link_z/4.0} ${head_link_y/2.0 - camera_box_y*3.0}" rpy="${PI/2} ${-1.0*PI/2} 0" />
+  </xacro:sensor_intel_d435>
+
+
 
 </robot>
