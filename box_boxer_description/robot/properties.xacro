@@ -3,6 +3,7 @@
 
 	<!-- Constants -->
 	<xacro:property name="PI" value="3.1415926535897931"/>
+	
 	<!-- Golden Ratio -->
 	<xacro:property name="PHI" value="1.618033988749"/>
 	<xacro:property name="PHI2" value="${PHI*PHI}"/>
@@ -38,7 +39,7 @@
 	<xacro:property name="neck_joint_effort" value="10.0"/>
 	<xacro:property name="neck_joint_vel" value="3.0"/>
 	<!-- define the list of neck links, it has to start with 1 and generate consecutive numbers -->
-    <xacro:property name="neck_indexes" value="${[1,2,3,4,5,6]}" />
+    <xacro:property name="neck_indexes" value="${[1,2,3,4,5]}" />
 
 	<!-- HEAD Properties -->
 	<xacro:property name="head_link_mass" value="0.5"/>
@@ -76,6 +77,9 @@
 	<xacro:property name="shoulder_link_y" value="${chest_link_y / PHI2}"/>
 	<xacro:property name="shoulder_link_z" value="${chest_link_z / PHI2}"/>
 	<xacro:property name="shoulder_link_yaw_angle" value="0.3"/>
+	
+
+	
 	
 
 	<!-- Sensors -->

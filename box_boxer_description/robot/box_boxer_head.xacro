@@ -27,7 +27,6 @@
         <visual name="visual_neck_${neck_id}_link">
           <geometry>
             <mesh filename="package://box_boxer_description/meshes//mech_drone/joint.dae"  scale="${neck_link_radius} ${neck_link_radius} ${neck_link_length}"/>
-            <cylinder radius="${neck_link_radius}" length="${neck_link_length}"/>
           </geometry>
         </visual>
       </link>
